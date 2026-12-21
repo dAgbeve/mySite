@@ -1,0 +1,29 @@
+# Site settings. GitHub Pages rebuilds the site whenever this file (or anything else) is pushed.
+
+first_name: Douglas
+last_name: D. Agbeve
+description: Personal website of Douglas D. Agbeve.
+
+# Where the site is served. For https://dagbeve.github.io/mySite/ keep these as they are.
+# With a custom domain, or a repository named <user>.github.io, set baseurl to "".
+url: https://dagbeve.github.io
+baseurl: /mySite
+
+# Social icons on the home page. Leave one empty to hide it.
+github_username: dAgbeve
+linkedin_username: ""
+scholar_userid: ""
+
+# Contact form. Paste the endpoint your form service gives you, for example
+# https://formspree.io/f/abcdwxyz. While this is empty the contact page stays out of the menu.
+contact_form_endpoint: ""
+
+# Blog posts are Markdown files in _posts/ named YYYY-MM-DD-some-title.md
+permalink: /blog/:year/:title/
+
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

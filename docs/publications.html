@@ -1,0 +1,24 @@
+---
+layout: page
+title: publications
+permalink: /publications/
+description: Publications in reverse chronological order.
+nav: true
+nav_order: 3
+---
+<input class="bib-search" id="bib-search" type="search" placeholder="Type to filter" aria-label="Filter publications">
+
+<div id="publications">
+  {%- assign groups = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+  {%- for group in groups %}
+  <section class="year-group">
+    <h2 class="year">{{ group.name }}</h2>
+    <ol class="bibliography">
+      {%- for pub in group.items %}
+        {%- include pub.html pub=pub %}
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+  <p class="empty" id="bib-empty" hidden>No publications match that filter.</p>
+</div>

@@ -1,0 +1,28 @@
+---
+layout: page
+title: contact
+permalink: /contact/
+description: Send me a message and I will reply by email.
+nav: true
+nav_order: 6
+---
+{%- if site.contact_form_endpoint == "" %}
+<p class="empty">The contact form is not switched on yet. Set <code>contact_form_endpoint</code> in <code>_config.yml</code>.</p>
+{%- else %}
+<form class="contact-form" id="contact-form" action="{{ site.contact_form_endpoint | escape }}" method="POST">
+  <label for="contact-name">Name</label>
+  <input id="contact-name" name="name" type="text" autocomplete="name" required>
+
+  <label for="contact-email">Your email</label>
+  <input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+  <label for="contact-message">Message</label>
+  <textarea id="contact-message" name="message" rows="7" required></textarea>
+
+  <!-- Spam trap: people never see or fill this, bots do. -->
+  <input class="hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <button class="btn btn-primary" type="submit">Send</button>
+  <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+{%- endif %}

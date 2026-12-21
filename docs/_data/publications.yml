@@ -1,0 +1,32 @@
+# One entry per paper. The publications page groups them by year, newest first.
+#
+#   year      required
+#   title     required
+#   authors   list of names; yours (as spelled in _config.yml) is underlined
+#   venue     journal or conference name (optional)
+#   abbr      short badge on the left, e.g. TWC (optional)
+#   selected  true to also show it on the home page (optional)
+#   links     buttons, as  Label: url  (optional)
+#   bibtex    adds a "Bib" button that reveals this text (optional)
+#
+# The two entries below are placeholders: replace them with your own papers.
+
+- year: 2026
+  title: Example journal paper title (replace me)
+  authors: [Douglas D. Agbeve, A. Coauthor, B. Coauthor]
+  venue: Name of the Journal
+  abbr: Journal
+  selected: true
+  bibtex: |
+    @article{agbeve2026example,
+      title   = {Example journal paper title (replace me)},
+      author  = {Agbeve, Douglas D. and Coauthor, A. and Coauthor, B.},
+      journal = {Name of the Journal},
+      year    = {2026}
+    }
+
+- year: 2025
+  title: Example conference paper title (replace me)
+  authors: [A. Coauthor, Douglas D. Agbeve]
+  venue: Name of the Conference
+  abbr: Conf

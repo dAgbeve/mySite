@@ -1,0 +1,30 @@
+{%- assign pub = include.pub -%}
+{%- capture me %}{{ site.first_name }} {{ site.last_name }}{% endcapture -%}
+<li class="pub">
+  <div class="pub-abbr">{% if pub.abbr %}<span class="badge">{{ pub.abbr | escape }}</span>{% endif %}</div>
+  <div class="pub-body">
+    <div class="title">{{ pub.title | escape }}</div>
+    <div class="author">
+      {%- for author in pub.authors -%}
+        {%- unless forloop.first -%}
+          {%- if forloop.last -%}{% if forloop.length > 2 %},{% endif %} and {% else -%}, {% endif -%}
+        {%- endunless -%}
+        {%- if author == me -%}<span class="me">{{ author | escape }}</span>{%- else -%}{{ author | escape }}{%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="periodical">{% if pub.venue %}<em>{{ pub.venue | escape }}</em>, {% endif %}{{ pub.year }}</div>
+    {%- if pub.bibtex or pub.links %}
+    <div class="links">
+      {%- if pub.bibtex %}
+      <button class="btn bib-toggle" type="button" aria-expanded="false">Bib</button>
+      {%- endif %}
+      {%- for link in pub.links %}
+      <a class="btn" href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- if pub.bibtex %}
+    <pre class="bibtex" hidden>{{ pub.bibtex | strip | escape }}</pre>
+    {%- endif %}
+  </div>
+</li>
