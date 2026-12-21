@@ -15,8 +15,8 @@ linkedin_username: douglas-agbeve-a29aba76
 scholar_userid: DFizeOcAAAAJ
 
 # Contact form. Paste the endpoint your form service gives you, for example
-# https://formspree.io/f/abcdwxyz. While this is empty the contact page stays out of the menu.
-contact_form_endpoint: ""
+# https://formspree.io/f/abcdwxyz. While this is empty the Contact button under your photo stays hidden.
+contact_form_endpoint: "https://formspree.io/f/mbgyzpka"
 
 # Blog posts are Markdown files in _posts/ named YYYY-MM-DD-some-title.md
 permalink: /blog/:year/:title/

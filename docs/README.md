@@ -32,7 +32,7 @@ The form posts to a form service, which emails you the message. Your address nev
 2. Copy the endpoint it gives you (it looks like `https://formspree.io/f/abcdwxyz`).
 3. Paste it into `contact_form_endpoint` in `_config.yml` and push.
 
-The "contact" menu entry and the envelope icon on the home page appear once that setting is filled in.
+The "Contact me" button under your photo on the home page appears once that setting is filled in.
 
 ## Preview on your own machine (optional)
 
