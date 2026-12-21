@@ -198,7 +198,8 @@ main.container {
 
 .about-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 30%;
+  /* the photo column is at least 30% wide and grows so the longest address line fits on one line */
+  grid-template-columns: minmax(0, 1fr) minmax(30%, max-content);
   gap: 2rem;
   /* start = photo level with the name; "center" puts it halfway down the text beside it */
   align-items: start;
@@ -211,7 +212,9 @@ main.container {
 }
 .profile img {
   display: block;
-  width: 100%;
+  /* fill the column without having a say in how wide the column is */
+  width: 0;
+  min-width: 100%;
   border-radius: 4px;
   box-shadow: var(--shadow);
 }
@@ -228,6 +231,7 @@ main.container {
 }
 .profile .more-info p {
   margin: 0;
+  white-space: nowrap;
 }
 .clearfix::after {
   content: "";
@@ -1052,6 +1056,7 @@ footer a {
   .about-top {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
   }
   .about-text {
@@ -1065,9 +1070,17 @@ footer a {
   }
   .profile {
     order: 1;
+    margin: 0 0 1.5rem;
+    text-align: center;
+  }
+  .profile img {
     width: 60%;
+    min-width: 0;
     max-width: 16rem;
-    margin: 0 auto 1.5rem;
+    margin: 0 auto;
+  }
+  .profile .more-info p {
+    white-space: normal;
   }
   .pub {
     grid-template-columns: 1fr;
