@@ -22,9 +22,3 @@
 - title: Gentoo Linux
   description: Package maintainer in the official Gentoo repository.
   category: open source
-
-- title: mySite
-  description: My first personal website, written in C++ with the Wt web toolkit.
-  category: web
-  img: /assets/img/project-mysite.jpg
-  url: https://github.com/dAgbeve/mySite

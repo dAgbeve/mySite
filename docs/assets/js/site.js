@@ -13,11 +13,10 @@
     }
   }
 
-  function systemTheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
+  // Dark unless the visitor has picked light with the switch. Change DEFAULT_THEME to "light" to flip that.
+  var DEFAULT_THEME = "dark";
 
-  root.setAttribute("data-theme", storedTheme() || systemTheme());
+  root.setAttribute("data-theme", storedTheme() || DEFAULT_THEME);
   root.classList.add("js"); // lets the stylesheet hide things that this script will reveal
 
   // Fades CV cards in as they scroll into view.
