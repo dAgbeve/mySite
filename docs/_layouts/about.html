@@ -44,20 +44,6 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- if site.posts.size > 0 %}
-  <section class="news">
-    <h2 class="section-title">latest posts</h2>
-    <table>
-      {%- for post in site.posts limit: 3 %}
-      <tr>
-        <th scope="row">{{ post.date | date: "%b %d, %Y" }}</th>
-        <td><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></td>
-      </tr>
-      {%- endfor %}
-    </table>
-  </section>
-  {%- endif %}
-
   {%- assign selected = site.data.publications | where: "selected", true %}
   {%- if selected.size > 0 %}
   <section>
