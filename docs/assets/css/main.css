@@ -429,6 +429,12 @@ a.card:hover h3 {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
+/* logos: shown whole, on white so they stay readable in the dark theme */
+.card img.contain {
+  padding: 1.5rem;
+  background: #ffffff;
+  object-fit: contain;
+}
 .card-body {
   padding: 1.25rem;
 }

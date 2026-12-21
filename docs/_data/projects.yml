@@ -4,6 +4,7 @@
 #   description  one line under the title
 #   category     must match one of display_categories in projects.html
 #   img          path to an image in assets/img (optional)
+#   img_fit      contain = show the whole image on a white panel (for logos); default fills the frame
 #   url          where the card links to (optional)
 #   dates        years the project ran (optional)
 
@@ -12,12 +13,15 @@
   category: research
   dates: 2025 – 2028
   url: https://ambient-6g.eu/
+  img: /assets/img/project-ambient-6g.svg
+  img_fit: contain
 
 - title: VELOCe
   description: Verifiable, low-latency audio communication.
   category: research
   dates: 2022 – 2024
   url: https://www.imec-int.com/en/research-portfolio/veloce
+  img: /assets/img/project-veloce.jpg
 
 - title: Gentoo Linux
   description: Package maintainer in the official Gentoo repository.

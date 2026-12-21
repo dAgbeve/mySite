@@ -19,7 +19,7 @@ display_categories: [research, open source]
   <div class="card">
   {%- endif %}
     {%- if project.img %}
-    <img src="{{ project.img | relative_url }}" alt="" loading="lazy">
+    <img{% if project.img_fit == "contain" %} class="contain"{% endif %} src="{{ project.img | relative_url }}" alt="" loading="lazy">
     {%- endif %}
     <div class="card-body">
       <h3>{{ project.title | escape }}</h3>
