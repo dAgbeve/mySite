@@ -5,19 +5,22 @@ permalink: /cv/
 nav: true
 nav_order: 5
 ---
-{%- comment -%} The content of this page lives in _data/cv.yml (and _data/publications.yml for the papers). {%- endcomment -%}
+{%- comment -%}
+  Content comes from _data/cv.yml, _data/publications.yml (papers marked selected)
+  and _data/projects.yml. This file only decides the order and layout of the sections.
+{%- endcomment -%}
 {%- assign cv = site.data.cv %}
 <div class="resume">
 
   <section class="resume-section">
-    <div class="resume-heading"><h2>Profile</h2></div>
+    <div class="resume-heading reveal"><h2>Profile</h2></div>
     <div class="resume-body">
-      <p class="resume-summary">{{ cv.summary | escape }}</p>
+      <p class="resume-summary reveal">{{ cv.summary | escape }}</p>
     </div>
   </section>
 
   <section class="resume-section">
-    <div class="resume-heading"><h2>Work</h2></div>
+    <div class="resume-heading reveal"><h2>Work</h2></div>
     <div class="resume-body timeline">
       {%- for item in cv.work %}
         {%- include cv_entry.html title=item.title dates=item.dates org=item.org place=item.place text=item.text i=forloop.index0 %}
@@ -26,7 +29,7 @@ nav_order: 5
   </section>
 
   <section class="resume-section">
-    <div class="resume-heading"><h2>Education</h2></div>
+    <div class="resume-heading reveal"><h2>Education</h2></div>
     <div class="resume-body timeline">
       {%- for item in cv.education %}
         {%- include cv_entry.html title=item.title dates=item.dates org=item.org place=item.place text=item.text i=forloop.index0 %}
@@ -37,12 +40,13 @@ nav_order: 5
   {%- assign papers = site.data.publications | where: "selected", true %}
   {%- if papers.size > 0 %}
   <section class="resume-section">
-    <div class="resume-heading"><h2>Papers</h2></div>
+    <div class="resume-heading reveal"><h2>Papers</h2></div>
     <div class="resume-body timeline">
       {%- for pub in papers %}
         {%- capture venue %}{{ pub.venue }}{% if pub.note %} ({{ pub.note }}){% endif %}{% endcapture %}
         {%- capture authors %}{{ pub.authors | join: ", " }}{% if pub.et_al %} et al.{% endif %}{% endcapture %}
-        {%- include cv_entry.html title=pub.title dates=pub.year org=venue text=authors i=forloop.index0 %}
+        {%- assign link = pub.links.DOI | default: pub.links.arXiv %}
+        {%- include cv_entry.html title=pub.title dates=pub.year org=venue text=authors url=link i=forloop.index0 %}
       {%- endfor %}
       <p class="resume-more">
         <a href="{{ '/publications/' | relative_url }}">All publications</a>
@@ -52,22 +56,57 @@ nav_order: 5
   </section>
   {%- endif %}
 
+  {%- if site.data.projects.size > 0 %}
   <section class="resume-section">
-    <div class="resume-heading"><h2>Skills</h2></div>
+    <div class="resume-heading reveal"><h2>Projects</h2></div>
+    <div class="resume-body timeline" data-filter-group>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+        {%- assign categories = site.data.projects | map: "category" | uniq %}
+        {%- for category in categories %}
+        <button class="filter-btn" type="button" data-filter="{{ category | slugify }}" aria-pressed="false">{{ category | escape }}</button>
+        {%- endfor %}
+      </div>
+      {%- for project in site.data.projects %}
+        {%- include cv_entry.html title=project.title org=project.category text=project.description url=project.url category=project.category i=forloop.index0 %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="resume-section">
+    <div class="resume-heading reveal"><h2>Skills</h2></div>
     <div class="resume-body">
       <div class="skill-grid">
         {%- for group in cv.skills %}
-        <div class="skill-card reveal" style="--i: {{ forloop.index0 }}">
+        <div class="skill-card reveal" style="--i: {{ forloop.index0 | modulo: 2 }}">
           <h3>{{ group.group | escape }}</h3>
+          {%- assign tag_count = 0 %}
+          {%- for item in group.items %}
+            {%- if group.levels[item] %}
+          <div class="meter">
+            <div class="meter-label"><span>{{ item | escape }}</span><span>{{ group.levels[item] }}%</span></div>
+            <div class="meter-track"><div class="meter-fill" style="--w: {{ group.levels[item] }}%"></div></div>
+          </div>
+            {%- else %}
+              {%- assign tag_count = tag_count | plus: 1 %}
+            {%- endif %}
+          {%- endfor %}
+          {%- if tag_count > 0 %}
           <ul class="chips">
+            {%- assign c = 0 %}
             {%- for item in group.items %}
-            <li{% if group.key contains item %} class="key"{% endif %}>{{ item | escape }}</li>
+              {%- unless group.levels[item] %}
+            <li{% if group.key contains item %} class="key"{% endif %} style="--c: {{ c }}">{{ item | escape }}</li>
+                {%- assign c = c | plus: 1 %}
+              {%- endunless %}
             {%- endfor %}
           </ul>
+          {%- endif %}
         </div>
         {%- endfor %}
         {%- if cv.languages %}
-        <div class="skill-card reveal" style="--i: {{ cv.skills.size }}">
+        <div class="skill-card reveal" style="--i: {{ cv.skills.size | modulo: 2 }}">
           <h3>Languages</h3>
           {%- for language in cv.languages %}
           <div class="meter">
@@ -82,7 +121,7 @@ nav_order: 5
   </section>
 
   <section class="resume-section">
-    <div class="resume-heading"><h2>Training</h2></div>
+    <div class="resume-heading reveal"><h2>Training</h2></div>
     <div class="resume-body">
       <ul class="entry rows reveal">
         {%- for item in cv.training %}
@@ -93,7 +132,7 @@ nav_order: 5
   </section>
 
   <section class="resume-section">
-    <div class="resume-heading"><h2>Community</h2></div>
+    <div class="resume-heading reveal"><h2>Community</h2></div>
     <div class="resume-body">
       <ul class="entry rows reveal">
         {%- for item in cv.community %}

@@ -1,8 +1,12 @@
-{%- comment -%} One card on the CV timeline. Parameters: title, dates, org, place, text, i (position, for the staggered fade-in). {%- endcomment -%}
-<article class="entry reveal" style="--i: {{ include.i | default: 0 }}">
+{%- comment -%}
+  One card on the CV timeline.
+  Parameters: title, dates, org, place, text, url (makes the title a link),
+  category (used by the filter buttons), i (position, for the staggered entrance).
+{%- endcomment -%}
+<article class="entry reveal" style="--i: {{ include.i | default: 0 }}"{% if include.category %} data-category="{{ include.category | slugify }}"{% endif %}>
   <span class="entry-dot" aria-hidden="true"></span>
   <div class="entry-head">
-    <h3>{{ include.title | escape }}</h3>
+    <h3>{% if include.url %}<a href="{{ include.url | escape }}">{{ include.title | escape }}</a>{% else %}{{ include.title | escape }}{% endif %}</h3>
     {%- if include.dates %}
     <span class="pill pill-date">{{ include.dates | escape }}</span>
     {%- endif %}

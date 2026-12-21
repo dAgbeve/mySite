@@ -12,7 +12,7 @@ layout: default
   <div class="clearfix">
     {%- if page.profile_image %}
     <div class="profile">
-      <img src="{{ page.profile_image | relative_url }}" alt="{{ site.first_name | escape }} {{ site.last_name | escape }}">
+      <img{% if page.profile_circular %} class="circular"{% endif %} src="{{ page.profile_image | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ site.first_name | escape }} {{ site.last_name | escape }}">
       {%- if page.profile_info %}
       <div class="more-info">
         {%- for line in page.profile_info %}

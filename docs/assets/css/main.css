@@ -207,6 +207,12 @@ main.container {
   border-radius: 4px;
   box-shadow: var(--shadow);
 }
+.profile img.circular {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 5%;
+}
 .profile .more-info {
   margin-top: 0.75rem;
   font-family: var(--mono);
@@ -434,8 +440,10 @@ a.card:hover h3 {
   --entry-border: #e5e5e5;
   --pill-bg: #f0f0f0;
   --pill-text: #404040;
-  --accent-soft: color-mix(in srgb, var(--theme) 12%, transparent);
+  --accent-soft: color-mix(in srgb, var(--theme) 14%, transparent);
   --accent-text: var(--theme);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   padding: 2rem;
   border-radius: 16px;
   background: var(--panel);
@@ -448,7 +456,7 @@ html[data-theme="dark"] .resume {
   --entry-border: #404040;
   --pill-bg: #404040;
   --pill-text: #f0f0f0;
-  --accent-soft: color-mix(in srgb, var(--theme) 22%, transparent);
+  --accent-soft: color-mix(in srgb, var(--theme) 24%, transparent);
   --accent-text: color-mix(in srgb, var(--theme) 55%, #ffffff);
 }
 
@@ -466,15 +474,32 @@ html[data-theme="dark"] .resume {
 .resume-section:last-child {
   padding-bottom: 0;
 }
+/* the section title stays in view while its cards scroll past */
+.resume-heading {
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+  align-self: start;
+}
 .resume-heading h2 {
+  position: relative;
   display: inline-block;
   margin: 0;
-  padding-bottom: 0.25rem;
-  border-bottom: 2px solid var(--theme);
+  padding-bottom: 0.35rem;
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+.resume-heading h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--theme);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out) 0.2s;
 }
 .resume-body {
   min-width: 0;
@@ -485,34 +510,49 @@ html[data-theme="dark"] .resume {
   margin: 0;
 }
 .resume-more {
-  margin: 1.25rem 0 0;
+  margin: 0;
   font-size: 0.95rem;
+}
+
+/* timeline: a line that fills as you scroll, with a dot per card */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 3px;
+  height: calc(var(--progress, 1) * 100%);
+  border-radius: 2px;
+  background: var(--theme);
+  transition: height 0.2s ease-out;
 }
 
 .entry {
   position: relative;
-  margin: 0 0 1.75rem;
+  margin: 0;
   padding: 1.5rem;
   border: 1px solid var(--entry-border);
   border-radius: 12px;
   background: var(--entry-bg);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
-.entry:last-child,
-.timeline .entry:last-of-type {
-  margin-bottom: 0;
-}
 .entry-dot {
   position: absolute;
-  /* 16px dot with a 3px ring, centred on the timeline line and level with the title */
-  top: calc(2.25rem - 11px);
-  left: calc(-1.5rem - 12.5px);
+  top: calc(2.25rem - 8px);
+  left: calc(-1.5rem - 9.5px);
   width: 16px;
   height: 16px;
-  border: 3px solid var(--panel);
+  border: 2px solid var(--theme);
   border-radius: 50%;
   background: var(--theme);
-  box-sizing: content-box;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transition: transform 0.4s var(--ease-pop), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .entry-head {
   display: flex;
@@ -526,6 +566,15 @@ html[data-theme="dark"] .resume {
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.3;
+  transition: color 0.2s ease;
+}
+.entry-head h3 a {
+  color: inherit;
+}
+.entry-head h3 a::after {
+  content: " \2197";
+  color: var(--accent-text);
+  font-weight: 400;
 }
 .pill {
   display: inline-block;
@@ -559,6 +608,35 @@ html[data-theme="dark"] .resume {
 }
 .entry-text p:last-child {
   margin-bottom: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.filter-btn {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--entry-border);
+  border-radius: 999px;
+  background: var(--entry-bg);
+  color: var(--pill-text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+.filter-btn:hover {
+  border-color: var(--theme);
+  color: var(--accent-text);
+}
+.filter-btn.active {
+  border-color: var(--theme);
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .rows {
@@ -604,6 +682,10 @@ html[data-theme="dark"] .resume {
   padding: 0;
   list-style: none;
 }
+.meter + .chips,
+.chips + .meter {
+  margin-top: 0.9rem;
+}
 .chips li {
   padding: 0.2rem 0.7rem;
   border-radius: 0.9rem;
@@ -611,11 +693,17 @@ html[data-theme="dark"] .resume {
   color: var(--pill-text);
   font-size: 0.85rem;
   font-weight: 500;
+  transition: opacity 0.35s ease, transform 0.4s var(--ease-pop), translate 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 .chips li.key {
   background: var(--accent-soft);
   color: var(--accent-text);
   font-weight: 700;
+}
+.chips li:hover {
+  translate: 0 -2px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 .meter + .meter {
   margin-top: 0.9rem;
@@ -642,50 +730,92 @@ html[data-theme="dark"] .resume {
   width: var(--w);
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--theme) 65%, #ffffff), var(--theme));
-  transition: width 0.7s ease-out 0.2s;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--theme) 60%, #ffffff), var(--theme));
+  transition: width 0.9s var(--ease-out) 0.3s;
 }
 
-/* Cards lift on hover and fade in as they scroll into view. Without JavaScript they are simply visible. */
-.entry,
-.skill-card {
-  transition: opacity 0.5s ease, transform 0.5s ease, translate 0.2s ease, box-shadow 0.2s ease;
+/* Motion. Everything below only applies once the script has run (.js on <html>),
+   so without JavaScript the page is simply fully visible. */
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-out), translate 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .entry:hover,
 .skill-card:hover {
-  translate: 0 -2px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  translate: 0 -3px;
+  border-color: color-mix(in srgb, var(--theme) 45%, var(--entry-border));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+.timeline .entry:hover h3 {
+  color: var(--accent-text);
 }
 .js .reveal:not(.in) {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(22px);
+}
+.js .resume-heading.reveal:not(.in) {
+  transform: translateX(-14px);
+}
+.js .resume-heading.reveal:not(.in) h2::after {
+  transform: scaleX(0);
+}
+.js .reveal.in {
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s;
+}
+.js .reveal:not(.in) .entry-dot {
+  transform: scale(0);
+}
+.js .entry:not(.passed) .entry-dot {
+  border-color: var(--entry-border);
+  background: var(--panel);
+  box-shadow: 0 0 0 0 transparent;
+}
+.js .entry.passed .entry-dot {
+  transform: scale(1.15);
+}
+.js .reveal:not(.in) .chips li {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.js .reveal.in .chips li {
+  transition-delay: calc(var(--i, 0) * 90ms + var(--c, 0) * 45ms + 150ms), calc(var(--i, 0) * 90ms + var(--c, 0) * 45ms + 150ms), 0s, 0s, 0s;
 }
 .js .reveal:not(.in) .meter-fill {
   width: 0;
 }
-.js .reveal.in {
-  transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s;
-}
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal:not(.in) {
+  .js .reveal:not(.in),
+  .js .resume-heading.reveal:not(.in),
+  .js .reveal:not(.in) .chips li,
+  .js .reveal:not(.in) .entry-dot {
     opacity: 1;
     transform: none;
   }
-  .entry,
-  .skill-card,
-  .meter-fill {
+  .js .resume-heading.reveal:not(.in) h2::after {
+    transform: none;
+  }
+  .reveal,
+  .chips li,
+  .entry-dot,
+  .meter-fill,
+  .timeline::before,
+  .resume-heading h2::after {
     transition: none;
   }
 }
 @media print {
   .navbar,
-  footer {
+  footer,
+  .filters {
     display: none;
   }
   body {
     padding: 0;
   }
-  .js .reveal:not(.in) {
+  .resume-heading {
+    position: static;
+  }
+  .js .reveal:not(.in),
+  .js .reveal:not(.in) .chips li {
     opacity: 1;
     transform: none;
   }
@@ -923,7 +1053,14 @@ footer a {
     grid-template-columns: 1fr;
   }
   .resume-heading {
+    position: static;
     text-align: center;
+  }
+  .timeline::before {
+    display: none;
+  }
+  .filters {
+    justify-content: center;
   }
   .resume-body {
     padding-left: 0;

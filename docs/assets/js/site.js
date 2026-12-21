@@ -1,4 +1,4 @@
-// Theme switch, mobile menu, publication filter, "Bib" buttons, the contact form and the CV fade-in.
+// Theme switch, mobile menu, publication filter, "Bib" buttons, the contact form and the CV page's motion.
 // Loaded in <head> so the theme is set before the page is first painted.
 (function () {
   var KEY = "theme";
@@ -30,18 +30,110 @@
       });
       return;
     }
+    var waiting = Array.prototype.slice.call(items);
+    function show(item) {
+      item.classList.add("in");
+      observer.unobserve(item);
+      waiting.splice(waiting.indexOf(item), 1);
+    }
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
+          if (entry.isIntersecting) show(entry.target);
         });
       },
       { rootMargin: "0px 0px -8% 0px" }
     );
-    Array.prototype.forEach.call(items, function (item) {
+    waiting.forEach(function (item) {
       observer.observe(item);
+    });
+
+    // Anything the reader has already jumped past (End key, a restored scroll position)
+    // is shown straight away rather than left blank above them.
+    var queued = false;
+    function showSkipped() {
+      queued = false;
+      waiting.slice().forEach(function (item) {
+        if (item.getBoundingClientRect().bottom < 0) show(item);
+      });
+    }
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (queued || !waiting.length) return;
+        queued = true;
+        window.requestAnimationFrame(showSkipped);
+      },
+      { passive: true }
+    );
+    showSkipped();
+  }
+
+  // CV timelines: the line fills, and each dot lights up, as the page scrolls past them.
+  var refreshTimelines = function () {};
+  function setupTimelines() {
+    var lines = document.querySelectorAll(".timeline");
+    if (!lines.length) return;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var queued = false;
+
+    function update() {
+      queued = false;
+      var mark = window.innerHeight * 0.62; // how far down the screen counts as "reached"
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      Array.prototype.forEach.call(lines, function (line) {
+        var box = line.getBoundingClientRect();
+        var done = still || atBottom;
+        var progress = done ? 1 : Math.max(0, Math.min(1, (mark - box.top) / box.height));
+        line.style.setProperty("--progress", progress.toFixed(4));
+        Array.prototype.forEach.call(line.querySelectorAll(".entry"), function (entry) {
+          var dotY = entry.getBoundingClientRect().top + 36;
+          entry.classList.toggle("passed", done || dotY <= mark);
+        });
+      });
+    }
+
+    refreshTimelines = function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", refreshTimelines, { passive: true });
+    window.addEventListener("resize", refreshTimelines);
+    update();
+  }
+
+  // Filter buttons (CV projects): show one category and replay the entrance of what remains.
+  function setupFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter-group]"), function (group) {
+      var buttons = group.querySelectorAll(".filter-btn");
+      var items = group.querySelectorAll("[data-category]");
+      group.addEventListener("click", function (event) {
+        var chosen = event.target.closest(".filter-btn");
+        if (!chosen) return;
+        var wanted = chosen.getAttribute("data-filter");
+        Array.prototype.forEach.call(buttons, function (button) {
+          var on = button === chosen;
+          button.classList.toggle("active", on);
+          button.setAttribute("aria-pressed", String(on));
+        });
+        var position = 0;
+        Array.prototype.forEach.call(items, function (item) {
+          var match = wanted === "all" || item.getAttribute("data-category") === wanted;
+          item.hidden = !match;
+          if (!match) return;
+          item.style.setProperty("--i", position++);
+          item.style.transition = "none"; // jump to the hidden state, then animate back in
+          item.classList.remove("in");
+        });
+        void group.offsetWidth;
+        Array.prototype.forEach.call(items, function (item) {
+          if (item.hidden) return;
+          item.style.transition = "";
+          item.classList.add("in");
+        });
+        refreshTimelines();
+      });
     });
   }
 
@@ -142,5 +234,7 @@
     setupFilter();
     setupContactForm();
     setupReveal();
+    setupTimelines();
+    setupFilters();
   });
 })();

@@ -6,6 +6,7 @@ nav: true
 nav_order: 1
 subtitle: Wireless researcher at IDLab, University of Antwerp and imec.
 profile_image: /assets/img/prof_pic.jpg
+profile_circular: true # false shows the whole photo with square corners
 profile_info:
   - IDLab, University of Antwerp
   - Antwerp, Belgium

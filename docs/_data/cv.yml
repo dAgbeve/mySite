@@ -102,7 +102,9 @@ education:
 
       Honours: Second Class Upper.
 
-# "key" items are drawn highlighted.
+# "key" items are drawn highlighted. To draw a skill as an animated bar instead of a tag,
+# give it a level from 0 to 100 in an optional "levels" map, e.g.
+#   levels: { C: 90, Python: 75 }
 skills:
   - group: Programming
     key: [C, C++]
