@@ -8,7 +8,7 @@ subtitle: Wireless researcher at IDLab, University of Antwerp and imec.
 profile_image: /assets/img/prof_pic.jpg
 profile_circular: true # false shows the whole photo with square corners
 profile_info:
-  - IDLab, University of Antwerp & imec
+  - IDLab, UAntwerpen & imec
   - Antwerp, Belgium
 ---
 

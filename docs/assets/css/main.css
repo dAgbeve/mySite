@@ -198,8 +198,8 @@ main.container {
 
 .about-top {
   display: grid;
-  /* the photo column is at least 30% wide and grows so the longest address line fits on one line */
-  grid-template-columns: minmax(0, 1fr) minmax(30%, max-content);
+  /* the photo column is at least 25% wide (this sets the photo size) and grows so the longest address line fits on one line */
+  grid-template-columns: minmax(0, 1fr) minmax(25%, max-content);
   gap: 2rem;
   /* start = photo level with the name; "center" puts it halfway down the text beside it */
   align-items: start;
@@ -1074,9 +1074,9 @@ footer a {
     text-align: center;
   }
   .profile img {
-    width: 60%;
+    width: 50%;
     min-width: 0;
-    max-width: 16rem;
+    max-width: 13rem;
     margin: 0 auto;
   }
   .profile .more-info p {
