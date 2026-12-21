@@ -200,8 +200,8 @@ main.container {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 30%;
   gap: 2rem;
-  /* center = photo sits halfway down the text beside it; use "start" to pin it level with the name */
-  align-items: center;
+  /* start = photo level with the name; "center" puts it halfway down the text beside it */
+  align-items: start;
 }
 .about-text > :last-child {
   margin-bottom: 0;
