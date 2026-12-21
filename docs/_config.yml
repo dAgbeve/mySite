@@ -4,10 +4,10 @@ first_name: Douglas
 last_name: D. Agbeve
 description: Personal website of Douglas D. Agbeve.
 
-# Where the site is served. For https://dagbeve.github.io/mySite/ keep these as they are.
-# With a custom domain, or a repository named <user>.github.io, set baseurl to "".
-url: https://dagbeve.github.io
-baseurl: /mySite
+# Where the site is served: the custom domain in the CNAME file.
+# Without a custom domain it would be url https://dagbeve.github.io and baseurl /mySite.
+url: https://agbeve.com
+baseurl: ""
 
 # Social icons on the home page. Leave one empty to hide it.
 github_username: dAgbeve

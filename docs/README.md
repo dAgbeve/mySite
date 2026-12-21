@@ -6,7 +6,7 @@ GitHub Pages builds it on every push, so there is nothing to install or run on a
 ## Put it online
 
 On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, then pick branch `master` and folder `/docs`.
-The site appears at `https://dagbeve.github.io/mySite/`.
+The site is served at `https://agbeve.com` (set by the `CNAME` file; DNS must point at GitHub Pages).
 
 ## Where things are
 
@@ -42,4 +42,4 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open <http://localhost:4000/mySite/>.
+Then open <http://localhost:4000/>.
