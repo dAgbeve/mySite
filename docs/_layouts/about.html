@@ -12,7 +12,7 @@ layout: default
   <div class="clearfix">
     {%- if page.profile_image %}
     <div class="profile">
-      <img src="{{ page.profile_image | relative_url }}" alt="{{ site.first_name | escape }} {{ site.last_name | escape }}" width="800" height="800">
+      <img src="{{ page.profile_image | relative_url }}" alt="{{ site.first_name | escape }} {{ site.last_name | escape }}">
       {%- if page.profile_info %}
       <div class="more-info">
         {%- for line in page.profile_info %}
@@ -55,7 +55,7 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- assign selected = site.data.publications | where: "selected", true | sort: "year" | reverse %}
+  {%- assign selected = site.data.publications | where: "selected", true %}
   {%- if selected.size > 0 %}
   <section>
     <h2 class="section-title">selected publications</h2>

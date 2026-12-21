@@ -6,17 +6,24 @@
 #   img          path to an image in assets/img (optional)
 #   url          where the card links to (optional)
 
+- title: Uplink access for Ambient IoT
+  description: Design and system-level evaluation of uplink access schemes for 6G Ambient IoT devices.
+  category: research
+
+- title: Wi-Fi for time-sensitive networks
+  description: Modelling and comparing IEEE 802.11ax polling and UORA-based access under time-sensitive traffic.
+  category: research
+
+- title: Protocol stacks in ns-3
+  description: Implementing, extending and validating 3GPP LTE/NB-IoT and IEEE 802.11 MAC protocols in the ns-3 simulator.
+  category: research
+
+- title: Gentoo Linux
+  description: Package maintainer in the official Gentoo repository.
+  category: open source
+
 - title: mySite
   description: My first personal website, written in C++ with the Wt web toolkit.
-  category: work
+  category: web
   img: /assets/img/project-mysite.jpg
   url: https://github.com/dAgbeve/mySite
-
-# Placeholders: replace or delete.
-- title: Project title
-  description: A one-line description of the project (replace me).
-  category: work
-
-- title: Another project
-  description: A one-line description of the project (replace me).
-  category: fun

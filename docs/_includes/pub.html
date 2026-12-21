@@ -11,8 +11,9 @@
         {%- endunless -%}
         {%- if author == me -%}<span class="me">{{ author | escape }}</span>{%- else -%}{{ author | escape }}{%- endif -%}
       {%- endfor -%}
+      {%- if pub.et_al %} et al.{% endif -%}
     </div>
-    <div class="periodical">{% if pub.venue %}<em>{{ pub.venue | escape }}</em>, {% endif %}{{ pub.year }}</div>
+    <div class="periodical">{% if pub.venue %}<em>{{ pub.venue | escape }}</em>, {% endif %}{{ pub.year }}{% if pub.note %} <span class="pub-note">({{ pub.note | escape }})</span>{% endif %}</div>
     {%- if pub.bibtex or pub.links %}
     <div class="links">
       {%- if pub.bibtex %}

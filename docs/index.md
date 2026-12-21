@@ -4,16 +4,15 @@ title: about
 permalink: /
 nav: true
 nav_order: 1
-subtitle: Computer scientist.
+subtitle: Wireless researcher at IDLab, University of Antwerp and imec.
 profile_image: /assets/img/prof_pic.jpg
 profile_info:
-  - MSc in Computer Science
+  - IDLab, University of Antwerp
+  - Antwerp, Belgium
 ---
 
-<!-- This text was put together from your old site. Rewrite it in your own words. -->
+I'm a wireless communication researcher and engineer, working towards a PhD in computer science at IDLab, a research group of the University of Antwerp and imec. My work is on Layer 2 protocol design and system-level evaluation of wireless networks: 3GPP LTE/NB-IoT/5G, IEEE 802.11 (ax/be/bn) MAC protocols, and uplink access for 6G Ambient IoT. Much of it involves implementing, extending and validating protocol stacks in ns-3.
 
-I'm Douglas. I studied computer science at Sapienza University of Rome, with an Erasmus semester at Ben-Gurion University of the Negev, after a first degree at the Ghana Institute of Management and Public Administration.
+Before research I built C/C++ software for a commercial wireless test-and-measurement platform at Anritsu, and a networked block device for real-time synchronous data replication at BTS Consulting. I teach the lab sessions for Computer Networks & Security at the University of Antwerp, and I maintain packages in the Gentoo Linux repository.
 
-I have worked as a software developer intern at Anritsu Solutions in Rome and as a systems administrator with the Ghana Armed Forces. Most of what I build is in C and C++, with a fair amount of Python and web work on the side.
-
-You can find more on the [CV]({{ '/cv/' | relative_url }}) page, and things I have built under [projects]({{ '/projects/' | relative_url }}).
+The full story is on my [CV]({{ '/cv/' | relative_url }}); papers are under [publications]({{ '/publications/' | relative_url }}).

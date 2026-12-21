@@ -1,0 +1,150 @@
+# Everything on the CV page comes from this file. Text fields accept Markdown (links, **bold**).
+
+summary: >
+  Wireless communication researcher and engineer with expertise in Layer 2 protocol design,
+  development, and system-level wireless network evaluation. I specialise in 3GPP LTE/NB-IoT/5G and
+  IEEE 802.11 MAC protocols, with hands-on experience implementing, extending and validating protocol
+  stacks in ns-3. I have also developed C/C++ software for commercial wireless test-and-measurement
+  systems and a network block device for real-time synchronous data replication, and have a strong
+  background in Linux systems, networking and software development.
+
+work:
+  - title: Junior Researcher
+    org: IDLab (University of Antwerp & imec)
+    place: Antwerp, Belgium
+    dates: Apr 2023 – Present
+    text: >
+      Research and development of wireless Layer 2 protocols for 3GPP LTE/NB-IoT, IEEE 802.11ax/be/bn
+      and 6G Ambient IoT. Designed and evaluated uplink access schemes for 6G Ambient IoT and
+      beyond-Wi-Fi 6 devices.
+
+  - title: Teaching Assistant
+    org: University of Antwerp
+    place: Antwerp, Belgium
+    dates: Sep 2023 – Present
+    text: >
+      Teaching and supporting laboratory sessions for Computer Networks & Security, including
+      practical exercises in networking protocols and their security implications.
+
+  - title: Linux IoT Systems Engineer
+    org: Livello GmbH
+    place: Düsseldorf, Germany
+    dates: Feb 2022 – Sep 2022
+    text: >
+      Engineering and administration of production Linux servers and IoT-related applications.
+      Implemented containerised deployments, monitoring and automation, with emphasis on reliable
+      operation of distributed Linux-based systems.
+
+  - title: Analyst Programmer
+    org: BTS Consulting Srl.
+    place: Rome, Italy
+    dates: Sep 2019 – Dec 2025
+    text: >
+      Research and development of system solutions. Developed a networked block device for real-time
+      synchronous data replication.
+
+  - title: Software Developer Intern
+    org: Anritsu Solutions S.r.l.
+    place: Rome, Italy
+    dates: Sep 2018 – Mar 2019
+    text: >
+      C/C++ software developer for MasterClaw, a commercial wireless network monitoring and
+      test-and-measurement platform. Developed and maintained software components used for analysing
+      and monitoring mobile-network traffic and protocol behaviour, in a production environment with
+      emphasis on debugging, reliability and wireless-network analysis.
+
+  - title: System Administrator
+    org: Ghana Armed Forces
+    place: Burma Camp, Accra, Ghana
+    dates: Sep 2015 – Aug 2016
+    text: >
+      Responsible for the operation and maintenance of computing systems at the Directorate of
+      Engineering Services Headquarters, including Linux/Unix-based systems, network infrastructure,
+      troubleshooting and general system administration.
+
+education:
+  - title: PhD in Computer Science
+    org: University of Antwerp
+    place: Antwerp, Belgium
+    dates: Apr 2023 – Mar 2027
+    text: >
+      Research focus: wireless Layer 2 protocol design and evaluation, IEEE 802.11ax/be/bn,
+      3GPP LTE/NB-IoT and 6G Ambient IoT.
+
+  - title: MSc in AI Engineering
+    org: University of Passau
+    place: Passau, Germany
+    dates: Oct 2021 – Mar 2023
+    text: >
+      Paper: [To GAN or Not To GAN: Segmentation Analysis on Mars DEM](https://doi.org/10.48550/arXiv.2606.13252)
+
+  - title: MSc in Computer Science
+    org: Sapienza University of Rome
+    place: Rome, Italy
+    dates: Sep 2016 – May 2019
+    text: |
+      Focus areas: computer networking, security and software engineering.
+
+      Thesis: Simulation of a Novel MAC Protocol in ns-3.
+
+  - title: Erasmus+ semester, MSc Computer Science
+    org: Ben-Gurion University of the Negev
+    place: Beersheba, Israel
+    dates: Mar 2018 – Jul 2018
+    text: Semester abroad supported by an Erasmus+ scholarship.
+
+  - title: BSc in Computer Science
+    org: Ghana Institute of Management and Public Administration (GIMPA)
+    place: Accra, Ghana
+    dates: Sep 2011 – Jun 2015
+    text: |
+      Focus areas: computer networking, security and software engineering.
+
+      Honours: Second Class Upper.
+
+# "key" items are drawn highlighted.
+skills:
+  - group: Programming
+    key: [C, C++]
+    items: [C, C++, Python, Bash, MySQL, LaTeX]
+  - group: Wireless protocols
+    items: [3GPP LTE / NB-IoT, IEEE 802.11 ax/be/bn, Layer 2 MAC, RLC, PDCP]
+  - group: Simulation
+    items: [ns-3, Matlab, System-level network modelling, Performance evaluation]
+  - group: Software engineering
+    items: [Git, CMake, Make, Autotools, CI/CD, Docker, Concurrent and multithreaded programming]
+  - group: Debugging & analysis
+    items: [GDB, Valgrind, Wireshark, QEMU]
+  - group: Systems
+    items: [GNU/Linux, "Linux kernel programming (block devices, sockets, networking)", System administration]
+  - group: Infrastructure
+    items: [Amazon ECS, Prometheus, Grafana, Ansible]
+  - group: Machine learning
+    items: [TensorFlow, PyTorch, Keras]
+
+# level is the CEFR step from 1 (A1) to 6 (C2); it sets the length of the bar.
+languages:
+  - name: English
+    label: First language (C2)
+    level: 6
+  - name: Italian
+    label: Intermediate (B1)
+    level: 3
+
+training:
+  - date: Oct 2025
+    text: KTH Summer School, Dependable 6G
+  - date: Oct 2024
+    text: University of Antwerp, Project Management
+  - date: Oct 2021
+    text: Coursera, Neural Networks & Deep Learning
+  - date: Jun 2018
+    text: Cisco Certified Network Associate (CCNA)
+
+community:
+  - date: Ongoing
+    text: Gentoo Linux Project, package maintainer in the official repository
+  - date: Jun 2024
+    text: EuCNC & 6G Summit, volunteer
+  - date: Mar – Sep 2016
+    text: TrueLight Educational Institute, Linux administration instructor

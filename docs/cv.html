@@ -5,86 +5,102 @@ permalink: /cv/
 nav: true
 nav_order: 5
 ---
-<!-- Everything on this page was carried over from your old site: check the dates and add what is new. -->
-<div class="cv">
-  <section class="card">
-    <h2>Education</h2>
-    <ul class="cv-list">
-      <li>
-        <div class="cv-meta"><span class="badge">2016 &ndash; present</span><span class="cv-loc">Rome, Italy</span></div>
-        <div class="cv-main">
-          <h3>MSc in Computer Science</h3>
-          <p>Sapienza University of Rome</p>
-        </div>
-      </li>
-      <li>
-        <div class="cv-meta"><span class="badge">Jan &ndash; Jul 2017</span><span class="cv-loc">Beersheba, Israel</span></div>
-        <div class="cv-main">
-          <h3>Erasmus exchange</h3>
-          <p>Ben-Gurion University of the Negev</p>
-        </div>
-      </li>
-      <li>
-        <div class="cv-meta"><span class="badge">2011 &ndash; 2015</span><span class="cv-loc">Achimota, Ghana</span></div>
-        <div class="cv-main">
-          <h3>Bachelor's degree</h3>
-          <p>Ghana Institute of Management and Public Administration</p>
-        </div>
-      </li>
-      <li>
-        <div class="cv-meta"><span class="badge">2004 &ndash; 2007</span><span class="cv-loc">Achimota, Ghana</span></div>
-        <div class="cv-main">
-          <h3>Senior high school</h3>
-          <p>Achimota Senior High School</p>
-        </div>
-      </li>
-    </ul>
+{%- comment -%} The content of this page lives in _data/cv.yml (and _data/publications.yml for the papers). {%- endcomment -%}
+{%- assign cv = site.data.cv %}
+<div class="resume">
+
+  <section class="resume-section">
+    <div class="resume-heading"><h2>Profile</h2></div>
+    <div class="resume-body">
+      <p class="resume-summary">{{ cv.summary | escape }}</p>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Experience</h2>
-    <ul class="cv-list">
-      <li>
-        <div class="cv-meta"><span class="badge">Sep 2018 &ndash; Mar 2019</span><span class="cv-loc">Rome, Italy</span></div>
-        <div class="cv-main">
-          <h3>Software Developer Intern</h3>
-          <p>Anritsu Solutions S.r.l.</p>
-        </div>
-      </li>
-      <li>
-        <div class="cv-meta"><span class="badge">Sep 2015 &ndash; Aug 2016</span><span class="cv-loc">Burma Camp, Ghana</span></div>
-        <div class="cv-main">
-          <h3>Systems Administrator</h3>
-          <p>Ghana Armed Forces, Directorate of Engineer Services</p>
-        </div>
-      </li>
-      <li>
-        <div class="cv-meta"><span class="badge">2014 &ndash; 2015</span></div>
-        <div class="cv-main">
-          <h3>Promoter</h3>
-          <p>Rome Model United Nations</p>
-        </div>
-      </li>
-    </ul>
+  <section class="resume-section">
+    <div class="resume-heading"><h2>Work</h2></div>
+    <div class="resume-body timeline">
+      {%- for item in cv.work %}
+        {%- include cv_entry.html title=item.title dates=item.dates org=item.org place=item.place text=item.text i=forloop.index0 %}
+      {%- endfor %}
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Skills</h2>
-    <h3 class="sub">Programming languages and tools</h3>
-    <ul class="tags">
-      <li>C/C++</li><li>Qt/Wt</li><li>Python</li><li>Java</li><li>Swift</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
-      <li>MySQL</li><li>Hadoop</li><li>CMake/Make</li><li>Git</li><li>SVN</li><li>Xcode</li><li>GDB</li><li>Valgrind</li>
-    </ul>
-    <h3 class="sub">Operating systems</h3>
-    <ul class="tags">
-      <li>Linux</li><li>macOS</li><li>Windows</li>
-    </ul>
+  <section class="resume-section">
+    <div class="resume-heading"><h2>Education</h2></div>
+    <div class="resume-body timeline">
+      {%- for item in cv.education %}
+        {%- include cv_entry.html title=item.title dates=item.dates org=item.org place=item.place text=item.text i=forloop.index0 %}
+      {%- endfor %}
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Languages</h2>
-    <ul class="tags">
-      <li>English</li><li>Italian</li><li>Ewe</li><li>Twi</li><li>Ga</li><li>Ga-Adangme</li>
-    </ul>
+  {%- assign papers = site.data.publications | where: "selected", true %}
+  {%- if papers.size > 0 %}
+  <section class="resume-section">
+    <div class="resume-heading"><h2>Papers</h2></div>
+    <div class="resume-body timeline">
+      {%- for pub in papers %}
+        {%- capture venue %}{{ pub.venue }}{% if pub.note %} ({{ pub.note }}){% endif %}{% endcapture %}
+        {%- capture authors %}{{ pub.authors | join: ", " }}{% if pub.et_al %} et al.{% endif %}{% endcapture %}
+        {%- include cv_entry.html title=pub.title dates=pub.year org=venue text=authors i=forloop.index0 %}
+      {%- endfor %}
+      <p class="resume-more">
+        <a href="{{ '/publications/' | relative_url }}">All publications</a>
+        {%- if site.scholar_userid != "" %} &middot; <a href="https://scholar.google.com/citations?user={{ site.scholar_userid | url_encode }}">Google Scholar</a>{% endif %}
+      </p>
+    </div>
   </section>
+  {%- endif %}
+
+  <section class="resume-section">
+    <div class="resume-heading"><h2>Skills</h2></div>
+    <div class="resume-body">
+      <div class="skill-grid">
+        {%- for group in cv.skills %}
+        <div class="skill-card reveal" style="--i: {{ forloop.index0 }}">
+          <h3>{{ group.group | escape }}</h3>
+          <ul class="chips">
+            {%- for item in group.items %}
+            <li{% if group.key contains item %} class="key"{% endif %}>{{ item | escape }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+        {%- if cv.languages %}
+        <div class="skill-card reveal" style="--i: {{ cv.skills.size }}">
+          <h3>Languages</h3>
+          {%- for language in cv.languages %}
+          <div class="meter">
+            <div class="meter-label"><span>{{ language.name | escape }}</span><span>{{ language.label | escape }}</span></div>
+            <div class="meter-track"><div class="meter-fill" style="--w: {{ language.level | times: 100 | divided_by: 6 }}%"></div></div>
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="resume-section">
+    <div class="resume-heading"><h2>Training</h2></div>
+    <div class="resume-body">
+      <ul class="entry rows reveal">
+        {%- for item in cv.training %}
+        <li><span>{{ item.text | escape }}</span><span class="pill pill-date">{{ item.date | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="resume-section">
+    <div class="resume-heading"><h2>Community</h2></div>
+    <div class="resume-body">
+      <ul class="entry rows reveal">
+        {%- for item in cv.community %}
+        <li><span>{{ item.text | escape }}</span><span class="pill pill-date">{{ item.date | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
 </div>

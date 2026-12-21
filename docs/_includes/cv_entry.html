@@ -1,0 +1,16 @@
+{%- comment -%} One card on the CV timeline. Parameters: title, dates, org, place, text, i (position, for the staggered fade-in). {%- endcomment -%}
+<article class="entry reveal" style="--i: {{ include.i | default: 0 }}">
+  <span class="entry-dot" aria-hidden="true"></span>
+  <div class="entry-head">
+    <h3>{{ include.title | escape }}</h3>
+    {%- if include.dates %}
+    <span class="pill pill-date">{{ include.dates | escape }}</span>
+    {%- endif %}
+  </div>
+  {%- if include.org %}
+  <div class="pill pill-org">{{ include.org | escape }}{% if include.place %} &middot; {{ include.place | escape }}{% endif %}</div>
+  {%- endif %}
+  {%- if include.text %}
+  <div class="entry-text">{{ include.text | markdownify }}</div>
+  {%- endif %}
+</article>

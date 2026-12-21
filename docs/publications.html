@@ -6,6 +6,9 @@ description: Publications in reverse chronological order.
 nav: true
 nav_order: 3
 ---
+{%- if site.scholar_userid != "" %}
+<p class="scholar-link">The full list is also on <a href="https://scholar.google.com/citations?user={{ site.scholar_userid | url_encode }}">Google Scholar</a>.</p>
+{%- endif %}
 <input class="bib-search" id="bib-search" type="search" placeholder="Type to filter" aria-label="Filter publications">
 
 <div id="publications">

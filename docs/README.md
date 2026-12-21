@@ -17,7 +17,7 @@ The site is served at `https://agbeve.com` (set by the `CNAME` file; DNS must po
 | News items on the home page       | `_data/news.yml`                                 |
 | Publications                      | `_data/publications.yml`                         |
 | Project cards                     | `_data/projects.yml`                             |
-| CV                                | `cv.html`                                        |
+| CV content                        | `_data/cv.yml` (layout is in `cv.html`)          |
 | A new blog post                   | add `_posts/YYYY-MM-DD-title.md`                 |
 | Colours, fonts, spacing           | the variables at the top of `assets/css/main.css` |
 | Menu, footer, page frame          | `_layouts/default.html`                          |

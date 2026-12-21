@@ -1,4 +1,4 @@
-// Theme switch, mobile menu, publication filter, "Bib" buttons and the contact form.
+// Theme switch, mobile menu, publication filter, "Bib" buttons, the contact form and the CV fade-in.
 // Loaded in <head> so the theme is set before the page is first painted.
 (function () {
   var KEY = "theme";
@@ -18,6 +18,32 @@
   }
 
   root.setAttribute("data-theme", storedTheme() || systemTheme());
+  root.classList.add("js"); // lets the stylesheet hide things that this script will reveal
+
+  // Fades CV cards in as they scroll into view.
+  function setupReveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+    if (!("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(items, function (item) {
+        item.classList.add("in");
+      });
+      return;
+    }
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    Array.prototype.forEach.call(items, function (item) {
+      observer.observe(item);
+    });
+  }
 
   function setupTheme() {
     var button = document.getElementById("theme-toggle");
@@ -115,5 +141,6 @@
     setupBibButtons();
     setupFilter();
     setupContactForm();
+    setupReveal();
   });
 })();

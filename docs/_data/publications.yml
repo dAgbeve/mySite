@@ -1,32 +1,128 @@
-# One entry per paper. The publications page groups them by year, newest first.
+# One entry per paper, newest first. The publications page groups them by year;
+# the home page and CV show the selected ones in the order they are listed here.
+# These records follow the Google Scholar profile linked in _config.yml.
 #
 #   year      required
 #   title     required
 #   authors   list of names; yours (as spelled in _config.yml) is underlined
+#   et_al     true to end the author list with "et al." (optional)
 #   venue     journal or conference name (optional)
-#   abbr      short badge on the left, e.g. TWC (optional)
-#   selected  true to also show it on the home page (optional)
+#   note      status shown after the venue, e.g. submitted (optional)
+#   abbr      short badge on the left, e.g. WCNC (optional)
+#   selected  true to also show it on the home page and the CV (optional)
 #   links     buttons, as  Label: url  (optional)
 #   bibtex    adds a "Bib" button that reveals this text (optional)
-#
-# The two entries below are placeholders: replace them with your own papers.
 
 - year: 2026
-  title: Example journal paper title (replace me)
-  authors: [Douglas D. Agbeve, A. Coauthor, B. Coauthor]
-  venue: Name of the Journal
-  abbr: Journal
-  selected: true
+  title: Evaluating Polling Schemes for OFDMA Uplink Scheduling in Time-Sensitive Wi-Fi Networks
+  authors: [Douglas D. Agbeve, Ferhat Van Herck, Andrey Belogaev, Jeroen Famaey]
+  venue: arXiv preprint arXiv:2611.17898
+  abbr: arXiv
+  links:
+    arXiv: https://arxiv.org/abs/2611.17898
   bibtex: |
-    @article{agbeve2026example,
-      title   = {Example journal paper title (replace me)},
-      author  = {Agbeve, Douglas D. and Coauthor, A. and Coauthor, B.},
-      journal = {Name of the Journal},
+    @article{agbeve2026polling,
+      title   = {Evaluating Polling Schemes for OFDMA Uplink Scheduling in Time-Sensitive Wi-Fi Networks},
+      author  = {Agbeve, Douglas Dziedzorm and Van Herck, Ferhat and Belogaev, Andrey and Famaey, Jeroen},
+      journal = {arXiv preprint arXiv:2611.17898},
+      year    = {2026}
+    }
+
+- year: 2026
+  title: System-Level Evaluation of Uplink Access Schemes for Ambient IoT
+  authors: [Douglas D. Agbeve, Henrique Duarte Moura, Andrey Belogaev, Jeroen Famaey]
+  venue: arXiv preprint arXiv:2610.30856
+  abbr: arXiv
+  selected: true
+  links:
+    arXiv: https://arxiv.org/abs/2610.30856
+  bibtex: |
+    @article{agbeve2026ambient,
+      title   = {System-Level Evaluation of Uplink Access Schemes for Ambient IoT},
+      author  = {Agbeve, Douglas Dziedzorm and Moura, Henrique Duarte and Belogaev, Andrey and Famaey, Jeroen},
+      journal = {arXiv preprint arXiv:2610.30856},
       year    = {2026}
     }
 
 - year: 2025
-  title: Example conference paper title (replace me)
-  authors: [A. Coauthor, Douglas D. Agbeve]
-  venue: Name of the Conference
-  abbr: Conf
+  title: Evaluating UORA-Based Polling Mechanism for Latency-Sensitive Uplink Traffic in Wi-Fi Networks
+  authors: [Douglas D. Agbeve, Andrey Belogaev, Chris Blondia, Jeroen Famaey]
+  venue: 16th IFIP Wireless and Mobile Networking Conference (WMNC), pp. 80–87
+  abbr: WMNC
+  selected: true
+  links:
+    DOI: https://doi.org/10.23919/WMNC67099.2025.11299280
+    arXiv: https://arxiv.org/abs/2510.04731
+  bibtex: |
+    @inproceedings{agbeve2025uorapolling,
+      title     = {Evaluating UORA-Based Polling Mechanism for Latency-Sensitive Uplink Traffic in Wi-Fi Networks},
+      author    = {Agbeve, Douglas Dziedzorm and Belogaev, Andrey and Blondia, Chris and Famaey, Jeroen},
+      booktitle = {2025 16th IFIP Wireless and Mobile Networking Conference (WMNC)},
+      pages     = {80--87},
+      year      = {2025},
+      publisher = {IEEE},
+      doi       = {10.23919/WMNC67099.2025.11299280}
+    }
+
+- year: 2025
+  title: Design and Evaluation of IEEE 802.11ax Uplink Orthogonal Frequency Division Multiple Random Access in ns-3
+  authors: [Douglas D. Agbeve, Andrey Belogaev, Jeroen Famaey]
+  venue: Proceedings of the 2025 International Conference on ns-3, pp. 168–173
+  abbr: ICNS3
+  selected: true
+  links:
+    DOI: https://doi.org/10.1145/3747204.3747224
+    arXiv: https://arxiv.org/abs/2506.22260
+  bibtex: |
+    @inproceedings{agbeve2025uora,
+      title     = {Design and Evaluation of IEEE 802.11ax Uplink Orthogonal Frequency Division Multiple Random Access in ns-3},
+      author    = {Agbeve, Douglas Dziedzorm and Belogaev, Andrey and Famaey, Jeroen},
+      booktitle = {Proceedings of the 2025 International Conference on ns-3},
+      pages     = {168--173},
+      year      = {2025},
+      publisher = {ACM},
+      doi       = {10.1145/3747204.3747224}
+    }
+
+- year: 2025
+  title: "A2P: A Scalable OFDMA Polling Algorithm for Time-Sensitive Wi-Fi Networks"
+  authors: [Douglas D. Agbeve, Andrey Belogaev, Wim Sandra, Carl Lylon, Jeroen Famaey]
+  venue: IEEE Wireless Communications and Networking Conference (WCNC), pp. 1–6
+  abbr: WCNC
+  selected: true
+  links:
+    DOI: https://doi.org/10.1109/WCNC61545.2025.10978627
+    arXiv: https://arxiv.org/abs/2502.00430
+  bibtex: |
+    @inproceedings{agbeve2025a2p,
+      title     = {A2P: A Scalable OFDMA Polling Algorithm for Time-Sensitive Wi-Fi Networks},
+      author    = {Agbeve, Douglas Dziedzorm and Belogaev, Andrey and Sandra, Wim and Lylon, Carl and Famaey, Jeroen},
+      booktitle = {2025 IEEE Wireless Communications and Networking Conference (WCNC)},
+      pages     = {1--6},
+      year      = {2025},
+      publisher = {IEEE},
+      doi       = {10.1109/WCNC61545.2025.10978627}
+    }
+
+- year: 2025
+  title: WiFi UORA in ns-3
+  authors: [Douglas D. Agbeve]
+  venue: Software, GitHub repository
+  abbr: Code
+  links:
+    Code: https://github.com/imec-idlab/WiFi_UORA_ns3
+
+- year: 2022
+  title: "To GAN or Not To GAN: Segmentation Analysis on Mars DEM"
+  authors: [Douglas D. Agbeve, Aditya V. Handrale, Salim Fares, Seif E. Idani]
+  venue: arXiv preprint arXiv:2606.13252
+  abbr: arXiv
+  links:
+    arXiv: https://arxiv.org/abs/2606.13252
+  bibtex: |
+    @article{agbeve2022gan,
+      title   = {To GAN or Not To GAN: Segmentation Analysis on Mars DEM},
+      author  = {Agbeve, Douglas Dziedzorm and Handrale, Aditya V. and Fares, Salim and Idani, Seif E.},
+      journal = {arXiv preprint arXiv:2606.13252},
+      year    = {2022}
+    }
