@@ -38,6 +38,9 @@ html[data-theme="dark"] {
 }
 
 html {
+  /* Text size for the whole site: every size below is relative to this. 100% = 16px, 112.5% = 18px.
+     Phones use a slightly smaller step, set in the small-screens block at the end. */
+  font-size: 112.5%;
   scroll-padding-top: calc(var(--nav-height) + 1rem);
 }
 
@@ -1056,6 +1059,9 @@ footer a {
 /* ---------- small screens ---------- */
 
 @media (max-width: 640px) {
+  html {
+    font-size: 106.25%; /* 17px */
+  }
   .nav-toggle {
     display: inline-flex;
   }
