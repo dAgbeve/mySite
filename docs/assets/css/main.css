@@ -196,10 +196,18 @@ main.container {
 
 /* ---------- about ---------- */
 
+.about-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  gap: 2rem;
+  /* center = photo sits halfway down the text beside it; use "start" to pin it level with the name */
+  align-items: center;
+}
+.about-text > :last-child {
+  margin-bottom: 0;
+}
 .profile {
-  float: right;
-  width: 30%;
-  margin: 0 0 1rem 1.5rem;
+  margin: 0;
 }
 .profile img {
   display: block;
@@ -430,6 +438,13 @@ a.card:hover h3 {
 .card-body p {
   margin: 0;
   font-size: 0.95rem;
+}
+.card-body .card-dates {
+  margin-bottom: 0.4rem;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 /* ---------- cv ---------- */
@@ -1027,8 +1042,23 @@ footer a {
   .post-title {
     font-size: 2rem;
   }
+  /* one column: name, then photo, then bio */
+  .about-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .about-text {
+    display: contents;
+  }
+  .about-text > * {
+    order: 2;
+  }
+  .about-text > .post-header {
+    order: 0;
+  }
   .profile {
-    float: none;
+    order: 1;
     width: 60%;
     max-width: 16rem;
     margin: 0 auto 1.5rem;

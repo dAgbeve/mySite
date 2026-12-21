@@ -23,6 +23,9 @@ display_categories: [research, open source, web]
     {%- endif %}
     <div class="card-body">
       <h3>{{ project.title | escape }}</h3>
+      {%- if project.dates %}
+      <p class="card-dates">{{ project.dates | escape }}</p>
+      {%- endif %}
       <p>{{ project.description | escape }}</p>
     </div>
   {%- if project.url %}

@@ -1,30 +1,33 @@
 ---
 layout: default
 ---
-<header class="post-header">
-  <h1 class="post-title"><b>{{ site.first_name | escape }}</b> {{ site.last_name | escape }}</h1>
-  {%- if page.subtitle %}
-  <p class="desc">{{ page.subtitle }}</p>
-  {%- endif %}
-</header>
-
-<article>
-  <div class="clearfix">
-    {%- if page.profile_image %}
-    <div class="profile">
-      <img{% if page.profile_circular %} class="circular"{% endif %} src="{{ page.profile_image | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ site.first_name | escape }} {{ site.last_name | escape }}">
-      {%- if page.profile_info %}
-      <div class="more-info">
-        {%- for line in page.profile_info %}
-        <p>{{ line | escape }}</p>
-        {%- endfor %}
-      </div>
+{%- comment %} Name and bio on the left; photo and address on the right, centred against that text. {% endcomment %}
+<div class="about-top">
+  <div class="about-text">
+    <header class="post-header">
+      <h1 class="post-title"><b>{{ site.first_name | escape }}</b> {{ site.last_name | escape }}</h1>
+      {%- if page.subtitle %}
+      <p class="desc">{{ page.subtitle }}</p>
       {%- endif %}
-    </div>
-    {%- endif %}
+    </header>
 
 {{ content }}
   </div>
+  {%- if page.profile_image %}
+  <div class="profile">
+    <img{% if page.profile_circular %} class="circular"{% endif %} src="{{ page.profile_image | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ site.first_name | escape }} {{ site.last_name | escape }}">
+    {%- if page.profile_info %}
+    <div class="more-info">
+      {%- for line in page.profile_info %}
+      <p>{{ line | escape }}</p>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  {%- endif %}
+</div>
+
+<article>
 
   {%- if site.data.news and site.data.news.size > 0 %}
   <section class="news">
