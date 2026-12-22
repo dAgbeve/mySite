@@ -1,4 +1,7 @@
 # Short announcements for the home page (the newest five are shown). Markdown links work.
 
+- date: 2026-12-23
+  text: "New blog post: [A Bluetooth keyboard that works in the BIOS](/blog/2026/bluetooth-keyboard-in-the-bios/)."
+
 - date: 2026-12-21
   text: ...and we are LIVE!
