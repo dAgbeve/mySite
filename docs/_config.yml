@@ -2,7 +2,14 @@
 
 first_name: Douglas
 last_name: D. Agbeve
-description: Personal website of Douglas D. Agbeve.
+# Shown under the site's name in Google results and in link previews.
+description: Douglas D. Agbeve is a wireless communication researcher at IDLab, University of Antwerp and imec. Publications, projects and CV.
+# Used only in the hidden information search engines read on the home page.
+job_title: Wireless communication researcher
+affiliations:
+  - IDLab
+  - University of Antwerp
+  - imec
 
 # Where the site is served: the custom domain in the CNAME file.
 # Without a custom domain it would be url https://dagbeve.github.io and baseurl /mySite.

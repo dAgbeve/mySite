@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment %} Every real page (those with a layout), minus the 404 page and, while the form is off, the contact page. {% endcomment %}
+{%- assign pages = site.pages | sort: "url" %}
+{%- for p in pages %}
+  {%- if p.layout == nil or p.url == "/404.html" %}{% continue %}{% endif %}
+  {%- if p.url == "/contact/" and site.contact_form_endpoint == "" %}{% continue %}{% endif %}
+  <url>
+    <loc>{{ p.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endfor %}
+{%- for post in site.posts %}
+  <url>
+    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endfor %}
+</urlset>

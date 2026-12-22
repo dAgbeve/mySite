@@ -5,7 +5,53 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if page.url == "/" or page.title == nil %}{{ full_name | escape }}{% else %}{{ page.title | escape }} | {{ full_name | escape }}{% endif %}</title>
-    <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
+    {%- assign page_desc = page.description | default: site.description | strip_html | strip %}
+    {%- assign page_title = page.title | default: full_name %}
+    {%- if page.url == "/" %}{% assign page_title = full_name %}{% endif %}
+    <meta name="description" content="{{ page_desc | escape }}">
+    {%- comment %} Search engines and link previews: one official address per page, plus a title, summary and picture. {% endcomment %}
+    <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+    {%- if page.url == "/404.html" %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
+    <meta property="og:site_name" content="{{ full_name | escape }}">
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ page_desc | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+    <meta property="og:image" content="{{ '/assets/img/prof_pic.jpg' | absolute_url }}">
+    <meta name="twitter:card" content="summary">
+    {%- if page.url == "/" %}
+    {%- comment %} Tells Google who this site is about and which profiles elsewhere are the same person. {% endcomment %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ full_name | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "image": {{ "/assets/img/prof_pic.jpg" | absolute_url | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "jobTitle": {{ site.job_title | jsonify }},
+      "affiliation": [
+        {%- for org in site.affiliations %}
+        { "@type": "Organization", "name": {{ org | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "sameAs": [
+        {%- assign first = true %}
+        {%- if site.github_username != "" %}{% assign first = false %}
+        {{ "https://github.com/" | append: site.github_username | jsonify }}
+        {%- endif %}
+        {%- if site.linkedin_username != "" %}{% unless first %},{% endunless %}{% assign first = false %}
+        {{ "https://www.linkedin.com/in/" | append: site.linkedin_username | jsonify }}
+        {%- endif %}
+        {%- if site.scholar_userid != "" %}{% unless first %},{% endunless %}
+        {{ "https://scholar.google.com/citations?user=" | append: site.scholar_userid | jsonify }}
+        {%- endif %}
+      ]
+    }
+    </script>
+    {%- endif %}
     {%- comment %} ?v= changes on every build, so browsers load the new files instead of a cached copy {% endcomment %}
     {%- assign build = site.time | date: "%s" %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ build }}">
