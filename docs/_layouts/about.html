@@ -53,7 +53,7 @@ layout: default
   {%- assign selected = site.data.publications | where: "selected", true %}
   {%- if selected.size > 0 %}
   <section>
-    <h2 class="section-title">selected publications</h2>
+    <h2 class="section-title">a few publications</h2>
     <ol class="bibliography">
       {%- for pub in selected %}
         {%- include pub.html pub=pub %}

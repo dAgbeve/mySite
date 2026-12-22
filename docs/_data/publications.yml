@@ -33,7 +33,7 @@
   authors: [Douglas D. Agbeve, Henrique Duarte Moura, Andrey Belogaev, Jeroen Famaey]
   venue: arXiv preprint arXiv:2610.30856
   abbr: arXiv
-  selected: true
+  selected: false
   links:
     arXiv: https://arxiv.org/abs/2610.30856
   bibtex: |
@@ -45,23 +45,23 @@
     }
 
 - year: 2025
-  title: Evaluating UORA-Based Polling Mechanism for Latency-Sensitive Uplink Traffic in Wi-Fi Networks
-  authors: [Douglas D. Agbeve, Andrey Belogaev, Chris Blondia, Jeroen Famaey]
-  venue: 16th IFIP Wireless and Mobile Networking Conference (WMNC), pp. 80–87
-  abbr: WMNC
+  title: "A2P: A Scalable OFDMA Polling Algorithm for Time-Sensitive Wi-Fi Networks"
+  authors: [Douglas D. Agbeve, Andrey Belogaev, Wim Sandra, Carl Lylon, Jeroen Famaey]
+  venue: IEEE Wireless Communications and Networking Conference (WCNC), pp. 1–6
+  abbr: WCNC
   selected: true
   links:
-    DOI: https://doi.org/10.23919/WMNC67099.2025.11299280
-    arXiv: https://arxiv.org/abs/2510.04731
+    DOI: https://doi.org/10.1109/WCNC61545.2025.10978627
+    arXiv: https://arxiv.org/abs/2502.00430
   bibtex: |
-    @inproceedings{agbeve2025uorapolling,
-      title     = {Evaluating UORA-Based Polling Mechanism for Latency-Sensitive Uplink Traffic in Wi-Fi Networks},
-      author    = {Agbeve, Douglas Dziedzorm and Belogaev, Andrey and Blondia, Chris and Famaey, Jeroen},
-      booktitle = {2025 16th IFIP Wireless and Mobile Networking Conference (WMNC)},
-      pages     = {80--87},
+    @inproceedings{agbeve2025a2p,
+      title     = {A2P: A Scalable OFDMA Polling Algorithm for Time-Sensitive Wi-Fi Networks},
+      author    = {Agbeve, Douglas Dziedzorm and Belogaev, Andrey and Sandra, Wim and Lylon, Carl and Famaey, Jeroen},
+      booktitle = {2025 IEEE Wireless Communications and Networking Conference (WCNC)},
+      pages     = {1--6},
       year      = {2025},
       publisher = {IEEE},
-      doi       = {10.23919/WMNC67099.2025.11299280}
+      doi       = {10.1109/WCNC61545.2025.10978627}
     }
 
 - year: 2025
@@ -85,24 +85,28 @@
     }
 
 - year: 2025
-  title: "A2P: A Scalable OFDMA Polling Algorithm for Time-Sensitive Wi-Fi Networks"
-  authors: [Douglas D. Agbeve, Andrey Belogaev, Wim Sandra, Carl Lylon, Jeroen Famaey]
-  venue: IEEE Wireless Communications and Networking Conference (WCNC), pp. 1–6
-  abbr: WCNC
+  title: Evaluating UORA-Based Polling Mechanism for Latency-Sensitive Uplink Traffic in Wi-Fi Networks
+  authors: [Douglas D. Agbeve, Andrey Belogaev, Chris Blondia, Jeroen Famaey]
+  venue: 16th IFIP Wireless and Mobile Networking Conference (WMNC), pp. 80–87
+  abbr: WMNC
   selected: true
   links:
-    DOI: https://doi.org/10.1109/WCNC61545.2025.10978627
-    arXiv: https://arxiv.org/abs/2502.00430
+    DOI: https://doi.org/10.23919/WMNC67099.2025.11299280
+    arXiv: https://arxiv.org/abs/2510.04731
   bibtex: |
-    @inproceedings{agbeve2025a2p,
-      title     = {A2P: A Scalable OFDMA Polling Algorithm for Time-Sensitive Wi-Fi Networks},
-      author    = {Agbeve, Douglas Dziedzorm and Belogaev, Andrey and Sandra, Wim and Lylon, Carl and Famaey, Jeroen},
-      booktitle = {2025 IEEE Wireless Communications and Networking Conference (WCNC)},
-      pages     = {1--6},
+    @inproceedings{agbeve2025uorapolling,
+      title     = {Evaluating UORA-Based Polling Mechanism for Latency-Sensitive Uplink Traffic in Wi-Fi Networks},
+      author    = {Agbeve, Douglas Dziedzorm and Belogaev, Andrey and Blondia, Chris and Famaey, Jeroen},
+      booktitle = {2025 16th IFIP Wireless and Mobile Networking Conference (WMNC)},
+      pages     = {80--87},
       year      = {2025},
       publisher = {IEEE},
-      doi       = {10.1109/WCNC61545.2025.10978627}
+      doi       = {10.23919/WMNC67099.2025.11299280}
     }
+
+
+
+
 
 - year: 2025
   title: WiFi UORA in ns-3
